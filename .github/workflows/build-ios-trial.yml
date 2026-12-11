@@ -1,0 +1,55 @@
+name: Build iOS Trial IPA (Unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "apps/mobile/**"
+      - ".github/workflows/build-ios-trial.yml"
+
+jobs:
+  build-ios-trial:
+    name: Build Unsigned Trial IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.41.4"
+          channel: "stable"
+          cache: true
+
+      - name: Install Flutter dependencies
+        working-directory: apps/mobile
+        run: flutter pub get
+
+      - name: Analyze & Run Mobile Tests
+        working-directory: apps/mobile
+        run: |
+          flutter analyze
+          flutter test
+
+      - name: Build unsigned iOS release
+        working-directory: apps/mobile
+        run: flutter build ios --release --no-codesign
+
+      - name: Package IPA for Sideloadly / AltStore
+        working-directory: apps/mobile/build/ios/iphoneos
+        run: |
+          mkdir -p Payload
+          cp -r Runner.app Payload/
+          zip -r winha-trial-unsigned.ipa Payload
+
+      - name: Upload Trial IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: winha-ios-trial-ipa
+          path: apps/mobile/build/ios/iphoneos/winha-trial-unsigned.ipa
+          retention-days: 14
