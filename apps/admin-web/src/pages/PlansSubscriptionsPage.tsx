@@ -127,7 +127,7 @@ export const PlansSubscriptionsPage: React.FC<{ locale: Locale }> = ({ locale })
               onChange={(e) => setDraftPrice(e.target.value)}
             />
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+          <div className="form-grid-3">
             <div className="field-group">
               <label className="field-label">{t(locale, 'المدة (يوم)', 'Duration (days)')}</label>
               <input

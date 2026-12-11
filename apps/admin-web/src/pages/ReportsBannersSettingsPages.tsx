@@ -153,7 +153,7 @@ export const BannersPage: React.FC<{ locale: Locale }> = ({ locale }) => {
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 16 }}>
+      <div className="banners-grid">
         {banners.map((banner, idx) => (
           <div key={banner.id} className="card" style={{ padding: 0, overflow: 'hidden' }}>
             <img
@@ -238,7 +238,7 @@ export const SettingsPage: React.FC<{
             {t(locale, 'إعدادات الواجهة', 'Dashboard Preferences')}
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
               <div>
                 <strong>{t(locale, 'لغة لوحة التحكم واتجاهها', 'Dashboard Language & Direction')}</strong>
                 <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
@@ -252,7 +252,7 @@ export const SettingsPage: React.FC<{
               </button>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
               <div>
                 <strong>{t(locale, 'المظهر', 'Appearance')}</strong>
                 <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
